@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -46,12 +47,12 @@ export default function CaseStudies() {
           </h2>
         </div>
         <div>
-          {/* 💥 BUTTON FIXED: Explicit bg, text, border aur hover classes jodh di hain */}
           <Button
+            asChild
             variant="outline"
             className="bg-transparent text-zinc-200 border-zinc-800 hover:bg-zinc-900 hover:text-white rounded-xl px-6 py-5 transition-all duration-300"
           >
-            View All Case Studies
+            <Link href="/portfolio">View All Case Studies</Link>
           </Button>
         </div>
       </div>
@@ -106,7 +107,10 @@ export default function CaseStudies() {
             </div>
 
             {/* Right Side: Interactive Action Box (Mockup Placeholder Layout) */}
-            <div className="w-full lg:w-[45%] h-64 md:h-80 bg-zinc-950/80 border border-zinc-800/80 rounded-2xl relative overflow-hidden flex flex-col items-center justify-center cursor-pointer shadow-2xl group/btn">
+            <Link
+              href="/portfolio"
+              className="w-full lg:w-[45%] h-64 md:h-80 bg-zinc-950/80 border border-zinc-800/80 rounded-2xl relative overflow-hidden flex flex-col items-center justify-center cursor-pointer shadow-2xl group/btn"
+            >
               <div className="absolute inset-0 bg-radial-gradient from-white/5 to-transparent pointer-events-none" />
 
               {/* Subtle design block in center */}
@@ -116,7 +120,7 @@ export default function CaseStudies() {
               <span className="mt-4 text-xs font-medium tracking-wider text-zinc-500 group-hover/btn:text-zinc-300 transition-colors uppercase">
                 Explore Project Specs
               </span>
-            </div>
+            </Link>
           </motion.div>
         ))}
       </div>

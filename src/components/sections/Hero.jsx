@@ -1,12 +1,13 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowRight, Calendar, ShieldCheck, Lock, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button"; 
+import { Button } from "@/components/ui/button";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen bg-[#030303] text-white flex flex-col justify-center items-center px-4 overflow-hidden pt-20">
+    <section className="relative bg-[#030303] text-white flex flex-col justify-center items-center px-4 overflow-hidden pt-40 pb-20">
       {/* Background Glows */}
       <div className="absolute top-[-10%] left-[50%] -translate-x-[50%] w-[600px] h-[300px] bg-purple-600/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[20%] w-[400px] h-[400px] bg-blue-600/5 blur-[150px] rounded-full pointer-events-none" />
@@ -51,20 +52,24 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
         >
           {/* Primary Button (shadcn button used here) */}
-          <Button 
+          <Button
+            asChild
             className="group gap-2 bg-white text-black hover:bg-zinc-200 text-base py-6 px-6 rounded-xl font-medium w-full sm:w-auto shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-all duration-300"
           >
-            <Calendar className="w-5 h-5" />
-            Schedule 15-Min Zoom Call
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <Link href="/contact">
+              <Calendar className="w-5 h-5" />
+              Schedule 15-Min Zoom Call
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </Button>
 
           {/* Secondary Button (shadcn variant="outline" used here) */}
-          <Button 
+          <Button
+            asChild
             variant="outline"
             className="bg-zinc-900/80 hover:bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white text-base py-6 px-6 rounded-xl font-medium w-full sm:w-auto transition-all duration-300"
           >
-            View Our Case Studies
+            <Link href="/portfolio">View Our Case Studies</Link>
           </Button>
         </motion.div>
 

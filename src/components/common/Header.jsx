@@ -12,6 +12,8 @@ export default function Header() {
     { label: "Our Work", href: "/portfolio" },
     { label: "Tech Stack", href: "/tech-stack" },
     { label: "Process", href: "/process" },
+    { label: "Blog", href: "/blog" },
+    { label: "About", href: "/about" },
   ];
 
   return (
@@ -20,9 +22,14 @@ export default function Header() {
         
         {/* 1. Logo (Next Link) */}
         <Link href="/" className="flex-shrink-0 flex items-center cursor-pointer">
-          <span className="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-zinc-200 to-zinc-400">
-            TECH<span className="text-purple-500 font-extrabold">.</span>AGENCY
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- small brand asset, no optimization needed */}
+          <img
+            src="/logos/betterokay-logo-white.png"
+            alt="Better Okay"
+            width={154}
+            height={32}
+            className="h-7 w-auto"
+          />
         </Link>
 
         {/* 2. Center Links (Desktop - Routing to Internal Pages) */}
@@ -40,11 +47,14 @@ export default function Header() {
 
         {/* 3. Right Side Call-To-Action */}
         <div className="hidden md:flex items-center">
-          <Button 
+          <Button
+            asChild
             className="group gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 rounded-xl font-medium text-sm px-5 py-5 transition-all duration-300"
           >
-            Book a Zoom Call
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            <Link href="/contact">
+              Book a Zoom Call
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
           </Button>
         </div>
 
@@ -60,8 +70,15 @@ export default function Header() {
             {/* Slide-out Menu Canvas */}
             <SheetContent side="right" className="bg-[#030303] border-zinc-900 text-white w-[300px]">
               <div className="mb-4 pt-4">
-                <SheetTitle className="text-left text-white font-bold text-xl">
-                  TECH<span className="text-purple-500">.</span>AGENCY
+                <SheetTitle className="text-left">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small brand asset, no optimization needed */}
+                  <img
+                    src="/logos/betterokay-logo-white.png"
+                    alt="Better Okay"
+                    width={154}
+                    height={32}
+                    className="h-7 w-auto"
+                  />
                 </SheetTitle>
               </div>
               <nav className="flex flex-col gap-6 mt-8">
@@ -74,10 +91,11 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <Button 
+                <Button
+                  asChild
                   className="w-full bg-white text-black hover:bg-zinc-200 rounded-xl font-medium py-6 mt-4 justify-center"
                 >
-                  Book a Zoom Call
+                  <Link href="/contact">Book a Zoom Call</Link>
                 </Button>
               </nav>
             </SheetContent>

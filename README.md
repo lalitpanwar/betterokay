@@ -1,36 +1,202 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Better Okay — Marketing Website
 
-## Getting Started
+The marketing site for **Better Okay** (registered name: Better Okay Technology Private
+Limited), a software development studio. Built with Next.js (App Router), Tailwind CSS v4,
+shadcn/ui, and Framer Motion. Every route is statically generated at build time for maximum
+speed.
 
-First, run the development server:
+> **⚠️ Before you launch:** most of the copy, stats, testimonials, and contact details on
+> this site are realistic placeholder content, not real business data. See
+> [`docs/CONTENT_CHECKLIST.md`](docs/CONTENT_CHECKLIST.md) for the full list of what to
+> replace before going live.
+
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev       # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run build      # production build (static export of every route)
+npm run start       # serve the production build locally
+npm run lint         # ESLint (Next.js + React rules)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router, Turbopack) |
+| UI Library | React 19 |
+| Styling | Tailwind CSS v4 + shadcn/ui (`radix-nova` style) |
+| Animation | Framer Motion, Lenis (smooth scroll) |
+| CMS | Sanity (blog only — everything else is hardcoded content) |
+| Icons | lucide-react (UI icons) + self-hosted SVGs (real brand logos) |
+| Fonts | `next/font/google` (Roboto, self-hosted, zero layout shift) |
 
-To learn more about Next.js, take a look at the following resources:
+### Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The blog (`/blog`) and embedded Studio (`/studio`) need a Sanity project. Copy
+`.env.example` to `.env.local` and fill in your project's values:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2026-08-09
+```
 
-## Deploy on Vercel
+Everything else on the site (services, portfolio, tech stack, etc.) is hardcoded — no env
+vars needed for the rest of the site to run.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/                      Routes (Next.js App Router — one folder per page)
+    layout.js               Root layout: fonts, SmoothScroll, Header/Footer, SEO metadata, Organization/WebSite JSON-LD
+    page.js                 Homepage
+    about/, services/, portfolio/, tech-stack/, process/, contact/
+    blog/, blog/[slug]/      Sanity-backed blog list + post pages
+    studio/[[...tool]]/      Embedded Sanity Studio (content editing UI)
+    privacy-policy/, terms/
+    not-found.js             404 page
+    sitemap.js, robots.js    SEO file conventions (sitemap includes blog posts dynamically)
+    opengraph-image.js       Dynamically generated OG/share image (next/og)
+  components/
+    common/                 Shared across pages: Header, Footer, PageHero, CtaBanner, SmoothScroll, JsonLd
+    sections/               Page-specific content blocks (one file per section)
+    ui/                     shadcn/ui primitives (button, card, tabs, accordion, input…)
+  lib/
+    utils.js                `cn()` class-merging helper
+    schema.js                JSON-LD builders (Organization, WebSite, Breadcrumb, FAQ, Service, Article)
+    servicesData.js, faqData.js   Plain data shared between UI sections and JSON-LD
+  sanity/
+    env.js                  Reads NEXT_PUBLIC_SANITY_* env vars
+    schemaTypes/             Sanity document schemas: post, author, category
+    lib/                     client.js (fetch client), image.js (image URLs), queries.js (GROQ)
+public/
+  logos/                    Self-hosted brand SVGs used in the Tech Stack section + footer
+docs/                       Project documentation (this folder)
+sanity.config.js            Sanity Studio config (schema, plugins, basePath: /studio)
+```
+
+### Routing map
+
+| Route | Purpose |
+|---|---|
+| `/` | Homepage — hero, services teaser, case studies teaser, tech stack, trust factors, process |
+| `/about` | Company story, stats, values |
+| `/services` | All 6 services in detail + engagement models (MVP / Fixed-Scope / Dedicated Team) |
+| `/portfolio` | Filterable case study grid + testimonials |
+| `/tech-stack` | Full technology grid (real brand logos) + engineering practices |
+| `/process` | Delivery workflow accordion + weekly sprint cadence |
+| `/blog`, `/blog/[slug]` | Blog index + post pages, content managed in Sanity |
+| `/studio` | Embedded Sanity Studio — where you write/edit/publish blog posts |
+| `/contact` | Contact form (opens a pre-filled `mailto:`) + FAQ |
+| `/privacy-policy`, `/terms` | Boilerplate legal pages |
+
+## Design System
+
+- **Alternating dark/light rhythm.** Sections alternate between `#030303` (near-black) and
+  white/`slate-50` backgrounds, matching the pattern already established on the homepage.
+  Keep this rhythm when adding new sections.
+- **Header is `fixed`.** Every page's first section needs top padding to clear it
+  (`PageHero` already handles this with `pt-40`).
+- **Shared building blocks:** `components/common/PageHero.jsx` (page title banner) and
+  `components/common/CtaBanner.jsx` (bottom-of-page conversion block) are reused on every
+  interior page — update them once to change all pages.
+- **Accent colors:** purple (primary), amber/orange (secondary), emerald (success/trust).
+
+## Performance Notes
+
+- Every route except the blog is **fully static** (`○ Static` in `next build` output) — no
+  server rendering or data fetching at request time, so pages are served instantly from the
+  CDN/edge. `/blog` and `/blog/[slug]` are ISR (`revalidate = 60`) since their content lives
+  in Sanity and can change without a redeploy.
+- Fonts are loaded via `next/font/google` with `display: "swap"` — no external font request
+  waterfall, no invisible-text flash.
+- Technology logos in `public/logos/` are hand-picked, minified SVGs (~0.3–2 KB each) served
+  directly as `<img>` — no image-optimization pipeline needed for small vectors, no runtime
+  fetch to a third-party CDN.
+- Smooth scroll is handled by [Lenis](https://lenis.darkroom.engineering/) (`components/common/SmoothScroll.jsx`),
+  which automatically falls back to native scrolling when the visitor has
+  `prefers-reduced-motion` enabled — no extra accessibility work needed.
+
+## SEO
+
+- `metadataBase`, a per-page `<title>`/`<description>` (with a `%s | Better Okay` template),
+  canonical URLs (`alternates.canonical`), and Open Graph/Twitter tags are set on every page.
+- `sitemap.xml` and `robots.txt` are generated from `src/app/sitemap.js` / `robots.js` —
+  the sitemap pulls in blog post slugs from Sanity automatically, and `/studio` is excluded
+  from indexing.
+- A branded Open Graph share image is generated on the fly at `/opengraph-image`
+  (`src/app/opengraph-image.js`, via `next/og`) — no static image asset to keep in sync.
+- **JSON-LD structured data** (`src/lib/schema.js` + `<JsonLd>` component) is rendered on
+  every relevant page: `Organization`/`WebSite` site-wide (root layout), `BreadcrumbList` on
+  every interior page, `ItemList` of `Service`s on `/services`, `FAQPage` on `/contact`, and
+  `BlogPosting` on each blog post. Validate any of these with Google's
+  [Rich Results Test](https://search.google.com/test/rich-results).
+
+## Tech Stack Logos
+
+Logos in `public/logos/` are official brand marks sourced from [Simple Icons](https://simpleicons.org)
+(CC0-licensed), with each SVG's fill set to that brand's real hex color. To add a new
+technology to the `/tech-stack` page or homepage tab:
+
+1. Download the SVG: `https://unpkg.com/simple-icons@latest/icons/<slug>.svg`
+2. Save it to `public/logos/<slug>.svg` with a `fill="#<brandhex>"` attribute added to the
+   root `<svg>` tag.
+3. Reference it in `src/components/sections/TechStack.jsx`.
+
+Note: a handful of well-known brands (OpenAI, AWS, LinkedIn, Slack) have been removed from
+the `latest` Simple Icons release at the trademark holder's request — that's why the AI
+section uses Hugging Face/LangChain/Ollama and Cloud uses Vercel/Google Cloud instead. Old
+published npm versions aren't retroactively deleted though, so a couple of the footer's
+social icons (LinkedIn) were pulled from an older pinned version instead:
+`https://cdn.jsdelivr.net/npm/simple-icons@12/icons/<slug>.svg`.
+
+## Brand Assets
+
+Real Better Okay identity, pulled from [betterokay.com](https://betterokay.com):
+
+- `public/logos/betterokay-logo-original.png` / `betterokay-symbol.png` — the source wordmark
+  and icon-only badge, dark-on-transparent (used for `icon.png`/`apple-icon.png`, which need
+  to read on light browser chrome).
+- `public/logos/betterokay-logo-white.png` / `betterokay-symbol-white.png` — the same two
+  assets with `sharp .negate({ alpha: false })` applied (inverts RGB, preserves alpha) so
+  they read on this site's dark header/footer. Regenerate these if the source logo changes.
+- `src/lib/site.js` — `siteUrl`, `siteName`, `legalName`.
+- `src/lib/contactData.js` — real email, phone, location, and social links. Imported by the
+  footer, contact page, and JSON-LD `organizationSchema()` so they can't drift out of sync.
+
+## Blog (Sanity CMS)
+
+The blog's content lives in Sanity, project `1l02sqg8` / dataset `production`. To write a
+post:
+
+1. Run `npm run dev` and open **http://localhost:3000/studio**.
+2. Log in with the Sanity account you used for `npx sanity init`.
+3. Create a "Blog Post" document (title, slug, cover image, author, body) and click **Publish**.
+4. The post appears on `/blog` within a minute (ISR revalidation), or immediately on a fresh
+   `npm run dev`/deploy.
+
+**⚠️ One-time setup still needed — CORS origin.** The Studio currently fails to load your
+user session with a CORS error until you allow this app's origin in Sanity's project
+settings. Either:
+
+- Run `npx sanity cors add http://localhost:3000 --credentials` (and again with your
+  production domain once deployed), or
+- Go to [sanity.io/manage](https://www.sanity.io/manage) → your project → API → CORS
+  Origins → **Add CORS origin**, enter the URL, and check "Allow credentials".
+
+Schema types live in `src/sanity/schemaTypes/` (`post.js`, `author.js`, `category.js`) — add
+fields there if you need more structure (tags, SEO overrides, etc.), then update the GROQ
+queries in `src/sanity/lib/queries.js` to fetch the new fields.
+
+## Further Reading
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how pages/components fit together
+- [`docs/CONTENT_CHECKLIST.md`](docs/CONTENT_CHECKLIST.md) — placeholder content to replace before launch

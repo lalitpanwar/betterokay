@@ -1,9 +1,10 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
-export default function ServiceCard({ title, description, icon, tag, isFeatured }) {
+export default function ServiceCard({ slug, title, description, icon, tag, isFeatured }) {
   return (
     <motion.div
       whileHover={{ y: -4 }}
@@ -46,10 +47,13 @@ export default function ServiceCard({ title, description, icon, tag, isFeatured 
         </p>
 
         {/* Action Link */}
-        <div className="inline-flex items-center gap-0.5 text-orange-600 font-semibold text-sm hover:text-orange-700 transition-colors cursor-pointer group w-fit">
+        <Link
+          href={`/services${slug ? `#${slug}` : ""}`}
+          className="inline-flex items-center gap-0.5 text-orange-600 font-semibold text-sm hover:text-orange-700 transition-colors cursor-pointer group w-fit"
+        >
           <span>Learn more</span>
           <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-        </div>
+        </Link>
       </div>
     </motion.div>
   );
