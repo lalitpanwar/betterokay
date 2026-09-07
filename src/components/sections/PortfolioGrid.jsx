@@ -83,7 +83,7 @@ export default function PortfolioGrid() {
             <button
               key={cat}
               onClick={() => setActive(cat)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer border ${
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-all cursor-pointer border ${
                 active === cat
                   ? "bg-white text-black border-white"
                   : "bg-transparent text-zinc-400 border-zinc-800 hover:border-zinc-600 hover:text-white"
@@ -115,7 +115,7 @@ export default function PortfolioGrid() {
               <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight leading-snug">
                 {project.title}
               </h3>
-              <p className="font-light text-zinc-400 text-sm leading-relaxed">
+              <p className="font-normal text-zinc-400 text-sm leading-relaxed">
                 {project.description}
               </p>
 

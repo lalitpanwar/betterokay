@@ -3,7 +3,15 @@
 export const CONTACT_EMAIL = "teambetterokay@gmail.com";
 export const CONTACT_PHONE_DISPLAY = "+91 99997 08371";
 export const CONTACT_PHONE_HREF = "+919999708371";
-export const CONTACT_LOCATION = "Ghaziabad, India";
+export const CONTACT_LOCATION = "New Delhi, India";
+export const CONTACT_TAGLINE = "Building Better Software, Faster";
+export const CONTACT_ADDRESS_LINES = [
+  "105, 9A/1, Vishnu Mandir Marg,",
+  "Channa Market, Block 9A, WEA,",
+  "Karol Bagh, New Delhi, Delhi 110005",
+];
+export const CONTACT_ADDRESS_SINGLE_LINE =
+  "105, 9A/1, Vishnu Mandir Marg, Channa Market, Block 9A, WEA, Karol Bagh, New Delhi, Delhi 110005";
 
 export const socialLinks = [
   {

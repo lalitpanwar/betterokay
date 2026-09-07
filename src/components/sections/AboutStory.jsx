@@ -20,7 +20,7 @@ export default function AboutStory() {
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 mb-6 leading-[1.15]">
             We started as three engineers frustrated with slow agencies.
           </h2>
-          <div className="space-y-5 text-zinc-600 font-light leading-relaxed text-base md:text-lg">
+          <div className="space-y-5 text-zinc-600 font-normal leading-relaxed text-base md:text-lg">
             <p>
               Better Okay began with a simple observation: founders and operators kept describing
               the same pain — long discovery phases, vague timelines, and code they didn&apos;t

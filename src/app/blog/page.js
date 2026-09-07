@@ -54,7 +54,7 @@ export default async function BlogPage() {
                 <Newspaper className="w-6 h-6 text-zinc-400" />
               </div>
               <h2 className="text-xl font-bold text-zinc-900">No posts published yet</h2>
-              <p className="text-zinc-500 max-w-md font-light">
+              <p className="text-zinc-500 max-w-md font-normal">
                 We&apos;re just getting the blog started. Publish your first post from{" "}
                 <Link href="/studio" className="text-purple-600 hover:underline">
                   the Studio
@@ -102,7 +102,7 @@ export default async function BlogPage() {
                       {post.title}
                     </h2>
                     {post.excerpt && (
-                      <p className="text-sm text-zinc-500 font-light leading-relaxed line-clamp-3">
+                      <p className="text-sm text-zinc-500 font-normal leading-relaxed line-clamp-3">
                         {post.excerpt}
                       </p>
                     )}

@@ -37,13 +37,14 @@ export default function ServicesDetailed() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            whileHover={{ y: -4 }}
             transition={{ duration: 0.4, delay: index * 0.05 }}
-            className="scroll-mt-28 rounded-3xl border border-zinc-200 bg-slate-50 p-8 md:p-12"
+            className="group scroll-mt-28 rounded-3xl border border-zinc-200 bg-slate-50 p-8 md:p-12 transition-all duration-300 hover:border-purple-200 hover:bg-white hover:shadow-xl hover:shadow-zinc-900/5"
           >
             <div className="flex flex-col md:flex-row md:items-start gap-10">
               <div className="md:w-2/5 shrink-0 space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-white rounded-xl ring-1 ring-zinc-900/10 shrink-0">
+                  <div className="p-3 bg-white rounded-xl ring-1 ring-zinc-900/10 shrink-0 transition-colors duration-300 group-hover:ring-purple-200 group-hover:bg-purple-50">
                     <service.Icon className="w-6 h-6 text-zinc-900" />
                   </div>
                   {service.tag && (
@@ -55,7 +56,7 @@ export default function ServicesDetailed() {
                 <h3 className="text-2xl md:text-3xl font-bold text-zinc-900 tracking-tight leading-snug">
                   {service.title}
                 </h3>
-                <p className="text-zinc-500 font-light leading-relaxed">
+                <p className="text-zinc-500 font-normal leading-relaxed">
                   {service.description}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">

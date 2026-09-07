@@ -55,7 +55,7 @@ export default function DevPractices() {
               <h3 className="font-bold text-zinc-900 text-base tracking-tight">
                 {practice.title}
               </h3>
-              <p className="text-sm text-zinc-500 font-light leading-relaxed">
+              <p className="text-sm text-zinc-500 font-normal leading-relaxed">
                 {practice.description}
               </p>
             </motion.div>

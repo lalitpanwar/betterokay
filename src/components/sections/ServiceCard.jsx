@@ -42,14 +42,14 @@ export default function ServiceCard({ slug, title, description, icon, tag, isFea
 
       {/* 2. Content Portion */}
       <div className="p-6 md:p-8 flex flex-col justify-between flex-grow space-y-6">
-        <p className="font-light text-zinc-500 text-sm md:text-base leading-relaxed">
+        <p className="font-normal text-zinc-500 text-sm md:text-base leading-relaxed">
           {description}
         </p>
 
         {/* Action Link */}
         <Link
           href={`/services${slug ? `#${slug}` : ""}`}
-          className="inline-flex items-center gap-0.5 text-orange-600 font-semibold text-sm hover:text-orange-700 transition-colors cursor-pointer group w-fit"
+          className="inline-flex items-center gap-0.5 text-purple-600 font-semibold text-sm hover:text-purple-700 transition-colors cursor-pointer group w-fit"
         >
           <span>Learn more</span>
           <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

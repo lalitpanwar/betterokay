@@ -14,7 +14,7 @@ const rituals = [
     day: "Daily",
     icon: <MessagesSquare className="w-5 h-5 text-amber-500" />,
     title: "Async Standups",
-    description: "A short written update in your Slack — what shipped, what's next, what's blocked.",
+    description: "A short written update in your group chat — what shipped, what's next, what's blocked.",
   },
   {
     day: "Sprint End",
@@ -64,7 +64,7 @@ export default function SprintCadence() {
               <h3 className="font-bold text-zinc-900 text-base tracking-tight">
                 {ritual.title}
               </h3>
-              <p className="text-sm text-zinc-500 font-light leading-relaxed">
+              <p className="text-sm text-zinc-500 font-normal leading-relaxed">
                 {ritual.description}
               </p>
             </motion.div>

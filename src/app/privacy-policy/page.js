@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
           {sections.map((section) => (
             <div key={section.title} className="space-y-3">
               <h2 className="text-xl font-bold text-zinc-900 tracking-tight">{section.title}</h2>
-              <p className="text-zinc-600 font-light leading-relaxed">{section.body}</p>
+              <p className="text-zinc-600 font-normal leading-relaxed">{section.body}</p>
             </div>
           ))}
         </div>

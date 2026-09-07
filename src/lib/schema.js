@@ -1,6 +1,8 @@
 import { siteUrl, siteName, legalName } from "./site";
 import { CONTACT_EMAIL, CONTACT_PHONE_HREF, socialLinks } from "./contactData";
 
+const STREET_ADDRESS = "105, 9A/1, Vishnu Mandir Marg, Channa Market, Block 9A, WEA";
+
 // Central place for structured data (JSON-LD) builders used across the site.
 // Each function returns a plain schema.org object — render it with <JsonLd data={...} />.
 
@@ -14,13 +16,15 @@ export function organizationSchema() {
     url: siteUrl,
     logo: `${siteUrl}/logos/betterokay-symbol.png`,
     description:
-      "Custom software development studio engineering SaaS platforms, admin dashboards, LMS products, and API integrations.",
+      "Custom software development studio building web applications, internal tools, and digital platforms for founders and enterprises worldwide.",
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE_HREF,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Ghaziabad",
-      addressRegion: "Uttar Pradesh",
+      streetAddress: STREET_ADDRESS,
+      addressLocality: "Karol Bagh, New Delhi",
+      addressRegion: "Delhi",
+      postalCode: "110005",
       addressCountry: "IN",
     },
     sameAs: socialLinks.map((social) => social.href),

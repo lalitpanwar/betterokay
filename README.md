@@ -39,17 +39,28 @@ npm run lint         # ESLint (Next.js + React rules)
 
 ### Environment variables
 
-The blog (`/blog`) and embedded Studio (`/studio`) need a Sanity project. Copy
-`.env.example` to `.env.local` and fill in your project's values:
+The blog (`/blog`) and embedded Studio (`/studio`) need a Sanity project, and the contact
+form (`/contact`) needs a [Resend](https://resend.com) API key to actually send email. Copy
+`.env.example` to `.env.local` and fill in your values:
 
 ```bash
 NEXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
 NEXT_PUBLIC_SANITY_DATASET=production
 NEXT_PUBLIC_SANITY_API_VERSION=2026-08-09
+
+RESEND_API_KEY=re_your_api_key
+# RESEND_FROM_EMAIL="Better Okay <hello@betterokay.com>"   # once domain is verified
 ```
 
 Everything else on the site (services, portfolio, tech stack, etc.) is hardcoded — no env
 vars needed for the rest of the site to run.
+
+**Contact form email (Resend):** `src/app/api/contact/route.js` sends the submission to
+`teambetterokay@gmail.com` via Resend. Get `RESEND_API_KEY` from
+[resend.com](https://resend.com) → API Keys. Until a sending domain is verified (Resend →
+Domains → add `betterokay.com` and its DNS records), emails send from Resend's shared sandbox
+address (`onboarding@resend.dev`) — fine for testing, but verify the domain and set
+`RESEND_FROM_EMAIL` before relying on this for real leads.
 
 ## Project Structure
 
@@ -95,7 +106,7 @@ sanity.config.js            Sanity Studio config (schema, plugins, basePath: /st
 | `/process` | Delivery workflow accordion + weekly sprint cadence |
 | `/blog`, `/blog/[slug]` | Blog index + post pages, content managed in Sanity |
 | `/studio` | Embedded Sanity Studio — where you write/edit/publish blog posts |
-| `/contact` | Contact form (opens a pre-filled `mailto:`) + FAQ |
+| `/contact` | Contact form (sends real email via Resend) + FAQ |
 | `/privacy-policy`, `/terms` | Boilerplate legal pages |
 
 ## Design System

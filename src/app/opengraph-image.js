@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { siteName, siteTagline } from "@/lib/site";
 
-export const alt = "Better Okay — Custom Software Development & SaaS Studio";
+export const alt = `${siteName} — ${siteTagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,7 +53,7 @@ export default async function Image() {
             fontWeight: 400,
           }}
         >
-          Custom Software Development &amp; SaaS Studio
+          {siteTagline}
         </div>
       </div>
     ),

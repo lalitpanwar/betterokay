@@ -63,7 +63,7 @@ export default function EngagementModels() {
                       {model.duration}
                     </span>
                   </div>
-                  <p className="font-light text-zinc-400 text-sm leading-relaxed">
+                  <p className="font-normal text-zinc-400 text-sm leading-relaxed">
                     {model.description}
                   </p>
                 </CardContent>

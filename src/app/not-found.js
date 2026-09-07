@@ -19,13 +19,13 @@ export default function NotFound() {
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
           This page doesn&apos;t exist.
         </h1>
-        <p className="text-zinc-400 font-light leading-relaxed">
+        <p className="text-zinc-400 font-normal leading-relaxed">
           The page you&apos;re looking for may have been moved or never existed. Let&apos;s get
           you back on track.
         </p>
         <Button
           asChild
-          className="group gap-2 bg-white text-black hover:bg-zinc-200 rounded-xl font-medium px-6 py-6 transition-all duration-300"
+          className="group gap-2 bg-white text-black hover:bg-zinc-200 rounded-md font-medium px-6 py-6 transition-all duration-300"
         >
           <Link href="/">
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

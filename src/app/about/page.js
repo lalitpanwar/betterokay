@@ -8,7 +8,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 export const metadata = {
   title: "About Us",
   description:
-    "Meet Better Okay — a remote-first software studio building SaaS platforms, dashboards, and LMS products for founders and enterprise teams worldwide.",
+    "Meet Better Okay — a remote-first software studio that designs and builds custom web applications for founders and enterprise teams worldwide.",
   alternates: { canonical: "/about" },
 };
 

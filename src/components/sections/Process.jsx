@@ -1,7 +1,6 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Terminal, Compass, Cpu, Rocket } from "lucide-react";
-// shadcn official Accordion components
 import {
   Accordion,
   AccordionContent,
@@ -15,32 +14,34 @@ const processSteps = [
     num: "01",
     title: "Discovery & Architecture",
     icon: <Compass className="w-5 h-5 text-purple-400" />,
-    description: "Hum aapke software concept ko samajhte hain, system flows design karte hain, database schemas taiyar karte hain, aur poora technical road-map structure karte hain taaki future mein koi blockages na aayein."
+    description: "We get to know your software concept in depth, design the system flows, prepare the database schema, and structure a complete technical roadmap so no blockers appear down the line."
   },
   {
     id: "step-2",
     num: "02",
     title: "Sprint-Based Agile Engineering",
     icon: <Terminal className="w-5 h-5 text-blue-400" />,
-    description: "Next.js aur clean structure ke sath scalable code-base shuru hota hai. Hum har hafte ya do hafte ke sprints mein real-working models deploy karte hain, jise aap live Vercel environment par track kar sakte hain."
+    description: "A scalable codebase takes shape with Next.js and a clean architecture from day one. We deploy real, working builds every one or two weeks, which you can track live on a Vercel preview environment."
   },
   {
     id: "step-3",
     num: "03",
     title: "Quality Assurance & Heavy Testing",
     icon: <Cpu className="w-5 h-5 text-amber-400" />,
-    description: "API endpoints ko stress-test kiya jata hai, component renders optimize kiye jaate hain, aur edge cases ko thorough QA pipeline se guzara jata hai taaki zero-bug product deliver ho."
+    description: "API endpoints are stress-tested, component renders are optimized, and edge cases are run through a thorough QA pipeline so we ship a zero-bug product."
   },
   {
     id: "step-4",
     num: "04",
     title: "Production Deployment & Handover",
     icon: <Rocket className="w-5 h-5 text-emerald-400" />,
-    description: "Aapka platform live AWS ya Vercel production servers par ship kiya jata hai. Iske sath hi poori clean Git repository, documentation, aur exclusive intellectual property (IP) rights aapko handover kar diye jaate hain."
+    description: "Your platform ships to production on AWS or Vercel. Alongside it, you receive the full clean Git repository, documentation, and exclusive intellectual property (IP) rights on final handover."
   }
 ];
 
 export default function Process() {
+  const [openItem, setOpenItem] = useState("step-1");
+
   return (
     <section id="process" className="bg-[#030303] py-28 px-4 text-white relative overflow-hidden border-t border-zinc-900">
       
@@ -57,12 +58,13 @@ export default function Process() {
           </h2>
         </div>
 
-        {/* shadcn UI Accordion Wrapper */}
-        <Accordion type="single" collapsible defaultValue="step-1" className="w-full space-y-4">
+        {/* shadcn UI Accordion Wrapper — opens on hover, always keeps one step open */}
+        <Accordion type="single" value={openItem} onValueChange={(value) => value && setOpenItem(value)} className="w-full space-y-4">
           {processSteps.map((step) => (
-            <AccordionItem 
-              key={step.id} 
-              value={step.id} 
+            <AccordionItem
+              key={step.id}
+              value={step.id}
+              onMouseEnter={() => setOpenItem(step.id)}
               className="border border-zinc-900 bg-zinc-950/40 rounded-2xl px-6 md:px-8 data-[state=open]:border-zinc-800 transition-colors duration-300"
             >
               <AccordionTrigger className="hover:no-underline py-6 group cursor-pointer">
@@ -84,7 +86,7 @@ export default function Process() {
                 </div>
               </AccordionTrigger>
 
-              <AccordionContent className="pb-6 pt-2 pl-[3.5rem] md:pl-[4.5rem] text-sm md:text-base font-light text-zinc-400 leading-relaxed max-w-3xl">
+              <AccordionContent className="pb-6 pt-2 pl-[3.5rem] md:pl-[4.5rem] text-sm md:text-base font-normal text-zinc-400 leading-relaxed max-w-3xl">
                 {step.description}
               </AccordionContent>
             </AccordionItem>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
-export default function PageHero({ eyebrow, title, description, crumb }) {
+export default function PageHero({ eyebrow, title, description, crumb, logo, children }) {
   return (
     <section className="relative bg-[#030303] text-white pt-40 pb-20 px-4 overflow-hidden border-b border-zinc-900">
       <div className="absolute top-[-20%] left-[50%] -translate-x-1/2 w-[500px] h-[300px] bg-purple-600/10 blur-[120px] rounded-full pointer-events-none" />
@@ -23,9 +23,16 @@ export default function PageHero({ eyebrow, title, description, crumb }) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-sm text-zinc-400 mb-6 backdrop-blur-md"
+            className={`inline-flex items-center gap-2 bg-white/5 border border-white/10 py-1.5 rounded-full text-sm text-zinc-400 mb-6 backdrop-blur-md ${
+              logo ? "pl-2 pr-4" : "px-4"
+            }`}
           >
-            <span className="flex h-2 w-2 rounded-full bg-purple-500 animate-pulse" />
+            {logo ? (
+              // eslint-disable-next-line @next/next/no-img-element -- small brand asset, no optimization needed
+              <img src={logo} alt="" width={20} height={20} className="w-5 h-5 rounded-full bg-white p-0.5" />
+            ) : (
+              <span className="flex h-2 w-2 rounded-full bg-purple-500 animate-pulse" />
+            )}
             {eyebrow}
           </motion.div>
         )}
@@ -44,10 +51,21 @@ export default function PageHero({ eyebrow, title, description, crumb }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-zinc-400 text-lg max-w-2xl mx-auto font-light leading-relaxed"
+            className="text-zinc-400 text-lg max-w-2xl mx-auto font-normal leading-relaxed"
           >
             {description}
           </motion.p>
+        )}
+
+        {children && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-8"
+          >
+            {children}
+          </motion.div>
         )}
       </div>
     </section>

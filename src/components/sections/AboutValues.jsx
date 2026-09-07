@@ -17,7 +17,7 @@ const values = [
   },
   {
     title: "Radical Transparency",
-    description: "Shared sprint boards, weekly demos, and direct Slack access to engineers — not account managers relaying messages.",
+    description: "Shared sprint boards, weekly demos, and direct chat access to engineers — not account managers relaying messages.",
     icon: <Handshake className="w-5 h-5 text-amber-400" />,
   },
   {
@@ -60,7 +60,7 @@ export default function AboutValues() {
                   <h3 className="font-bold text-zinc-100 text-lg tracking-tight leading-snug">
                     {value.title}
                   </h3>
-                  <p className="font-light text-zinc-400 text-sm leading-relaxed">
+                  <p className="font-normal text-zinc-400 text-sm leading-relaxed">
                     {value.description}
                   </p>
                 </CardContent>

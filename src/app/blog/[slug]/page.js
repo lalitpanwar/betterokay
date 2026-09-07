@@ -71,7 +71,7 @@ const portableTextComponents = {
       <h3 className="text-xl font-bold text-zinc-900 tracking-tight mt-8 mb-3">{children}</h3>
     ),
     normal: ({ children }) => (
-      <p className="text-zinc-600 font-light leading-relaxed mb-5">{children}</p>
+      <p className="text-zinc-600 font-normal leading-relaxed mb-5">{children}</p>
     ),
     blockquote: ({ children }) => (
       <blockquote className="border-l-2 border-purple-300 pl-5 italic text-zinc-700 my-6">

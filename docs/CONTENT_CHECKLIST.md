@@ -22,13 +22,14 @@ The name, logo, domain, and contact/social details are now real, pulled from
   `src/lib/contactData.js` (Footer, `/contact`, and JSON-LD all read from it) — verify these
   are still current before launch, phone numbers and social handles change.
 
-## Contact form — no backend wired up
+## Contact form — real email sending, sandbox mode
 
-`ContactForm.jsx` validates input client-side and then opens the visitor's email client via
-a `mailto:` link pre-filled with their details. **It does not call any API or send email
-directly** — there's no backend in this project to do that. Before launch, decide whether
-`mailto:` is good enough or whether you want a real submit-to-inbox flow (e.g. a Next.js
-Route Handler calling Resend/SendGrid, or a service like Formspree) and wire it in.
+`ContactForm.jsx` POSTs to `src/app/api/contact/route.js`, which sends the email via
+[Resend](https://resend.com). This actually delivers to `teambetterokay@gmail.com` — no
+`mailto:` fallback anymore. One thing left before launch: the `from` address is currently
+Resend's shared sandbox address (`onboarding@resend.dev`) because no custom domain is
+verified yet. Verify `betterokay.com` in Resend → Domains, then set `RESEND_FROM_EMAIL` (see
+README) to send from a real `@betterokay.com` address instead.
 
 ## Numbers & claims (all illustrative, not verified data)
 

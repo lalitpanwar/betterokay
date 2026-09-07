@@ -2,7 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const projects = [
@@ -50,9 +50,12 @@ export default function CaseStudies() {
           <Button
             asChild
             variant="outline"
-            className="bg-transparent text-zinc-200 border-zinc-800 hover:bg-zinc-900 hover:text-white rounded-xl px-6 py-5 transition-all duration-300"
+            className="group gap-1.5 bg-transparent text-zinc-200 border-zinc-800 hover:bg-zinc-900 hover:text-white rounded-md px-6 py-5 transition-all duration-300"
           >
-            <Link href="/portfolio">View All Case Studies</Link>
+            <Link href="/portfolio">
+              View All Case Studies
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
           </Button>
         </div>
       </div>
@@ -76,7 +79,7 @@ export default function CaseStudies() {
               <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight group-hover:text-zinc-200 transition-colors">
                 {project.title}
               </h3>
-              <p className="font-light text-zinc-400 text-sm md:text-base leading-relaxed">
+              <p className="font-normal text-zinc-400 text-sm md:text-base leading-relaxed">
                 {project.description}
               </p>
 

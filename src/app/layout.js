@@ -1,16 +1,18 @@
-// src/app/layout.jsx
-import { Roboto } from "next/font/google"; // 1. Geist hata kar Roboto import kiya
+import { Roboto } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import SmoothScroll from "@/components/common/SmoothScroll";
+import BackToTop from "@/components/common/BackToTop";
 import JsonLd from "@/components/common/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
-import { siteUrl, siteName, siteDescription } from "@/lib/site";
+import { siteUrl, siteName, siteTagline, siteDescription } from "@/lib/site";
+
+const fullTitle = `${siteName} - ${siteTagline}`;
 
 const roboto = Roboto({
-  weight: ["300", "400", "500", "700"],
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-roboto",
   display: "swap",
@@ -19,31 +21,21 @@ const roboto = Roboto({
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Better Okay — Custom Software Development & SaaS Studio",
+    default: fullTitle,
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
-  keywords: [
-    "custom software development",
-    "SaaS development agency",
-    "B2B software studio",
-    "admin dashboard development",
-    "LMS platform development",
-    "remote full stack developers",
-    "Next.js development agency",
-    "Better Okay",
-  ],
   authors: [{ name: siteName }],
   openGraph: {
     type: "website",
     url: siteUrl,
     siteName,
-    title: "Better Okay — Custom Software Development & SaaS Studio",
+    title: fullTitle,
     description: siteDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Better Okay — Custom Software Development & SaaS Studio",
+    title: fullTitle,
     description: siteDescription,
   },
   robots: {
@@ -71,6 +63,7 @@ export default function RootLayout({ children }) {
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <BackToTop />
         </SmoothScroll>
       </body>
     </html>

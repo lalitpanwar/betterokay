@@ -2,15 +2,19 @@
 
 ## Rendering model
 
-This is a **fully static** marketing site. There is no database, no API routes, and no
-per-request data fetching — every page in `src/app/**/page.js` is a Server Component with
-no `async`/`fetch` calls, so `next build` prerenders all of them to static HTML
-(`○ Static` in the build output). That means:
+This is a **mostly static** marketing site. Every page in `src/app/**/page.js` is a Server
+Component with no `async`/`fetch` calls, so `next build` prerenders all of them to static
+HTML (`○ Static` in the build output). The two exceptions: `/blog` + `/blog/[slug]` (ISR,
+fetch from Sanity) and `src/app/api/contact/route.js` (`ƒ Dynamic` — a real Route Handler
+that sends email via Resend on every request, see README's "Environment variables" section).
+That means:
 
-- Hosting can be pure CDN/edge (Vercel, Netlify, Cloudflare Pages, or any static host).
-- There's nothing to keep "warm" — no cold starts, no server costs tied to traffic.
-- Adding a page that needs live data (a blog fed by a CMS, a dashboard, etc.) will change
-  this model — that page would need `fetch` + caching or a Route Handler under `app/api/`.
+- Hosting needs to support Node.js server functions (Vercel, Netlify, or similar) — not a
+  pure static host — because of the API route and ISR blog pages.
+- The marketing pages themselves still serve instantly from static HTML/CDN; only the
+  contact-form submission and blog requests touch a server function.
+- Adding another page that needs live data or a mutation follows the same pattern: `fetch` +
+  caching for reads, a Route Handler under `app/api/` for writes.
 
 ## Page composition pattern
 

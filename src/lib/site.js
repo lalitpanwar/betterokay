@@ -2,6 +2,7 @@
 // sitemap.js, robots.js, and the OG image generator.
 export const siteUrl = "https://betterokay.com";
 export const siteName = "Better Okay";
+export const siteTagline = "Custom Software Development Company in India";
 export const legalName = "Better Okay Technology Private Limited";
 export const siteDescription =
-  "Better Okay is a custom software development studio engineering SaaS platforms, admin dashboards, LMS products, and API integrations for founders and enterprises worldwide.";
+  "Better Okay is a custom software development studio. We design and build web applications, internal tools, and digital platforms for founders and enterprises worldwide — whatever your business needs, not just one type of software.";

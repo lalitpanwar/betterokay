@@ -48,7 +48,7 @@ export default function Testimonials() {
               className="rounded-2xl border border-zinc-200 bg-slate-50 p-8 flex flex-col gap-5"
             >
               <Quote className="w-6 h-6 text-purple-300" />
-              <p className="text-zinc-700 text-sm leading-relaxed font-light flex-1">
+              <p className="text-zinc-700 text-sm leading-relaxed font-normal flex-1">
                 &ldquo;{t.quote}&rdquo;
               </p>
               <div className="pt-4 border-t border-zinc-200">

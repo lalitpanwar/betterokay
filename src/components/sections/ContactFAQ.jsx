@@ -31,7 +31,7 @@ export default function ContactFAQ() {
               <AccordionTrigger className="hover:no-underline py-5 cursor-pointer text-left text-base font-semibold text-zinc-900">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="pb-5 text-sm text-zinc-500 leading-relaxed font-light">
+              <AccordionContent className="pb-5 text-sm text-zinc-500 leading-relaxed font-normal">
                 {faq.a}
               </AccordionContent>
             </AccordionItem>
