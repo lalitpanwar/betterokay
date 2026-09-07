@@ -50,6 +50,9 @@ NEXT_PUBLIC_SANITY_API_VERSION=2026-08-09
 
 RESEND_API_KEY=re_your_api_key
 # RESEND_FROM_EMAIL="Better Okay <hello@betterokay.com>"   # once domain is verified
+
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
+GOOGLE_SITE_VERIFICATION=your-verification-code
 ```
 
 Everything else on the site (services, portfolio, tech stack, etc.) is hardcoded — no env
@@ -61,6 +64,18 @@ vars needed for the rest of the site to run.
 Domains → add `betterokay.com` and its DNS records), emails send from Resend's shared sandbox
 address (`onboarding@resend.dev`) — fine for testing, but verify the domain and set
 `RESEND_FROM_EMAIL` before relying on this for real leads.
+
+**Google Tag Manager:** `src/app/layout.js` loads GTM site-wide via the official
+`@next/third-parties/google` `<GoogleTagManager>` component, reading the container ID from
+`NEXT_PUBLIC_GTM_ID`. GA4 and any other tags (conversion pixels, etc.) are configured inside
+the GTM container itself, not in code — nothing here needs to change when tags are added or
+changed in the GTM dashboard. Leave the env var unset in any environment (e.g. local dev)
+where you don't want tags firing — nothing renders without it.
+
+**Google Search Console:** set `GOOGLE_SITE_VERIFICATION` to the value from Search Console →
+Settings → Ownership verification → HTML tag method (just the `content=` string, not the full
+tag) and it's rendered as a `<meta name="google-site-verification">` tag automatically. Once
+verified, submit `https://betterokay.com/sitemap.xml` in Search Console → Sitemaps.
 
 ## Project Structure
 

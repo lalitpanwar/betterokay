@@ -1,4 +1,5 @@
 import { Roboto } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import Header from "@/components/common/Header";
@@ -10,6 +11,7 @@ import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { siteUrl, siteName, siteTagline, siteDescription } from "@/lib/site";
 
 const fullTitle = `${siteName} - ${siteTagline}`;
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 const roboto = Roboto({
   weight: ["400", "500", "700"],
@@ -42,6 +44,9 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  }),
 };
 
 export const viewport = {
@@ -56,7 +61,21 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${roboto.variable} h-full antialiased`}
     >
+      {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body className="min-h-full flex flex-col font-sans text-zinc-900 bg-white ">
+        {gtmId && (
+          // Fallback for visitors with JavaScript disabled — @next/third-parties
+          // only injects the JS-loaded script, not GTM's own noscript snippet.
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="gtm-noscript"
+            />
+          </noscript>
+        )}
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
         <SmoothScroll>
